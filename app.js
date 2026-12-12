@@ -3,6 +3,8 @@
    ========================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
+  initApproachTabs();
   initHeaderScroll();
   initMobileMenu();
   initScrollSpy();
@@ -11,10 +13,96 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================
+   LIGHT / DARK THEME TOGGLE
+   ========================================== */
+function initThemeToggle() {
+  const btn = document.getElementById('themeToggle');
+  const icon = document.getElementById('themeToggleIcon');
+  const label = document.getElementById('themeToggleLabel');
+  if (!btn) return;
+
+  const root = document.documentElement;
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const getEffectiveTheme = () => {
+    const explicit = root.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return mediaQuery.matches ? 'dark' : 'light';
+  };
+
+  const syncButton = () => {
+    const theme = getEffectiveTheme();
+    const isDark = theme === 'dark';
+    if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+    if (label) label.textContent = isDark ? 'Light' : 'Dark';
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+
+  try {
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'dark' || saved === 'light') {
+      root.setAttribute('data-theme', saved);
+    }
+  } catch (_) {}
+
+  syncButton();
+
+  btn.addEventListener('click', () => {
+    const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('portfolio-theme', next);
+    } catch (_) {}
+    syncButton();
+  });
+
+  if (mediaQuery.addEventListener) {
+    mediaQuery.addEventListener('change', () => {
+      if (!root.getAttribute('data-theme')) syncButton();
+    });
+  }
+}
+
+/* ==========================================
+   APPROACH TABS (ACCESSIBLE KEYBOARD SUPPORT)
+   ========================================== */
+function initApproachTabs() {
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  if (!tabs.length) return;
+
+  const show = (index) => {
+    tabs.forEach((tab, j) => {
+      const selected = j === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.setAttribute('tabindex', selected ? '0' : '-1');
+      const panel = document.getElementById('p' + j);
+      if (panel) panel.hidden = !selected;
+    });
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => show(i));
+    tab.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      show(next);
+      tabs[next].focus();
+    });
+  });
+}
+
+/* ==========================================
    HEADER SCROLL EFFECT
    ========================================== */
 function initHeaderScroll() {
   const header = document.getElementById('mainHeader');
+  if (!header) return;
   
   const handleScroll = () => {
     if (window.scrollY > 50) {
@@ -165,11 +253,22 @@ function initCaseStudyModal() {
   const contentArea = document.getElementById('modalContentArea');
   const container = document.getElementById('modalContainer');
 
-  if (!backdrop || !closeBtn || !contentArea) return;
+  if (!backdrop || !closeBtn || !contentArea || !container) return;
+
+  const PROJECT_COLORS = {
+    'legal-saas': 'var(--legal)',
+    'facility-ops': 'var(--facility)',
+    'smart-banking': 'var(--finance)',
+    'hope': 'var(--health)'
+  };
+  let lastFocusedEl = null;
 
   const openModal = (projectId) => {
     const data = CASE_STUDIES[projectId];
     if (!data) return;
+
+    lastFocusedEl = document.activeElement;
+    container.style.setProperty('--c', PROJECT_COLORS[projectId] || 'var(--edtech)');
 
     if (data.isInteractive) {
       // Set container width slightly wider for the side-by-side banking app layout
@@ -362,6 +461,232 @@ function initCaseStudyModal() {
           </div>
         </div>
       `;
+    } else if (projectId === 'legal-saas') {
+      container.style.maxWidth = '900px';
+      contentArea.innerHTML = `
+        <div class="modal-header">
+          <span class="category">Enterprise SaaS · Legal Tech · Workflow Design</span>
+          <h2>Legal Case Management Platform</h2>
+        </div>
+        
+        <div class="modal-section" style="margin-bottom: 24px;">
+          <p style="font-size: 16px; line-height: 1.6;">A workflow-heavy legal case management platform designed to help legal professionals manage cases, documents, tasks, billing, conflicts, and related information in one connected workspace.</p>
+          <div style="margin-top: 16px; color: var(--text-secondary);">
+            <p><strong>My role:</strong> UI/UX Designer</p>
+            <p><strong>Focus:</strong> UX Research · Information Architecture · Workflow Design · Interaction Design · UI · Design System</p>
+          </div>
+        </div>
+
+        <div class="modal-section" style="background: var(--bg-surface); border: 1px solid var(--border-glass); padding: 24px; border-radius: 8px; margin-bottom: 40px;">
+          <h4 style="margin-bottom: 16px; color: var(--text-primary); font-size: 16px;">Project Snapshot</h4>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 14px;">
+            <div>
+              <strong style="color: var(--text-muted); display: block; margin-bottom: 4px;">Domain</strong>
+              <span style="color: var(--text-secondary);">Legal Technology</span>
+            </div>
+            <div>
+              <strong style="color: var(--text-muted); display: block; margin-bottom: 4px;">Product</strong>
+              <span style="color: var(--text-secondary);">Enterprise Legal Case Management</span>
+            </div>
+            <div>
+              <strong style="color: var(--text-muted); display: block; margin-bottom: 4px;">My Role</strong>
+              <span style="color: var(--text-secondary);">UI/UX Designer</span>
+            </div>
+            <div>
+              <strong style="color: var(--text-muted); display: block; margin-bottom: 4px;">Focus Areas</strong>
+              <span style="color: var(--text-secondary);">Research · IA · User Flows · Interaction Design · UI · Design System</span>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <strong style="color: var(--text-muted); display: block; margin-bottom: 4px;">Team</strong>
+              <span style="color: var(--text-secondary);">Stakeholders · Legal Professionals · Product/Project Team · Developers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 16px; color: var(--text-primary);">The Challenge</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">Legal professionals were working across multiple areas of the product to manage cases, documents, tasks, billing, and related information. Different roles also had different responsibilities and information needs, making it difficult to create a single experience that worked effectively for everyone.</p>
+          <p style="color: var(--text-secondary);">The challenge was to create a clearer, role-aware experience that could support complex legal workflows without overwhelming users.</p>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 16px; color: var(--text-primary);">What I Needed to Understand</h3>
+          <ul style="list-style-type: none; padding: 0; color: var(--text-secondary);">
+            <li style="margin-bottom: 16px;"><strong>Who uses the platform?</strong><br>Different roles have different responsibilities, priorities, and information needs.</li>
+            <li style="margin-bottom: 16px;"><strong>How do cases move through the system?</strong><br>Identify the major stages, tasks, dependencies, and handoffs.</li>
+            <li style="margin-bottom: 16px;"><strong>Where does friction occur?</strong><br>Look for repeated work, scattered information, unclear ownership, and difficult-to-track tasks.</li>
+            <li><strong>What needs to be visible at each stage?</strong><br>Determine which information users need to make decisions and complete their work.</li>
+          </ul>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 24px; color: var(--text-primary);">My Approach</h3>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+            <div class="glass-panel" style="padding: 20px; border: 1px solid var(--border-glass);">
+              <h5 style="color: var(--text-primary); margin-bottom: 12px;">01 — Understand</h5>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 500;">Stakeholder discussions · Domain walkthroughs · Existing workflow analysis · Review of current product structure</div>
+              <p style="font-size: 14px; color: var(--text-secondary);">I first focused on understanding the legal domain, existing workflows, user roles, and the constraints of the current product.</p>
+            </div>
+            
+            <div class="glass-panel" style="padding: 20px; border: 1px solid var(--border-glass);">
+              <h5 style="color: var(--text-primary); margin-bottom: 12px;">02 — Collaborate</h5>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 500;">Stakeholder workshops/discussions · Whiteboarding · Cross-functional discussions · Developer collaboration</div>
+              <p style="font-size: 14px; color: var(--text-secondary);">I worked with legal professionals, stakeholders, and developers to validate assumptions, understand constraints, and explore practical solutions.</p>
+            </div>
+            
+            <div class="glass-panel" style="padding: 20px; border: 1px solid var(--border-glass);">
+              <h5 style="color: var(--text-primary); margin-bottom: 12px;">03 — Map the Complexity</h5>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 500;">Role mapping · Workflow mapping · Task analysis · Pain-point identification · Dependency mapping</div>
+              <p style="font-size: 14px; color: var(--text-secondary);">I mapped how different roles interacted with cases and identified where tasks, information, and dependencies became difficult to manage.</p>
+            </div>
+            
+            <div class="glass-panel" style="padding: 20px; border: 1px solid var(--border-glass);">
+              <h5 style="color: var(--text-primary); margin-bottom: 12px;">04 — Structure the Experience</h5>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 500;">Information architecture · User flows · Role-based navigation · Content grouping · Task prioritisation</div>
+              <p style="font-size: 14px; color: var(--text-secondary);">I explored ways to structure the product around user roles and the tasks they needed to accomplish rather than simply organising around features.</p>
+            </div>
+            
+            <div class="glass-panel" style="padding: 20px; border: 1px solid var(--border-glass);">
+              <h5 style="color: var(--text-primary); margin-bottom: 12px;">05 — Explore & Design</h5>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 500;">Whiteboarding · Paper wireframes · Low-fidelity wireframes · Interaction design · UI design · Design system patterns</div>
+              <p style="font-size: 14px; color: var(--text-secondary);">I used low-fidelity exploration to test different structures before moving into detailed interaction and interface design.</p>
+            </div>
+            
+            <div class="glass-panel" style="padding: 20px; border: 1px solid var(--border-glass);">
+              <h5 style="color: var(--text-primary); margin-bottom: 12px;">06 — Refine</h5>
+              <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; font-weight: 500;">Stakeholder walkthroughs · Design reviews · Developer feedback · Iterative refinement</div>
+              <p style="font-size: 14px; color: var(--text-secondary);">I refined the experience through stakeholder feedback and developer discussions, balancing user needs with technical and product constraints.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px; padding: 24px; background: rgba(16, 185, 129, 0.05); border-left: 3px solid #10B981; border-radius: 4px;">
+          <h3 style="margin-bottom: 12px; color: var(--text-primary);">Design wasn't done in isolation.</h3>
+          <p style="color: var(--text-secondary); font-style: italic;">I worked through the design with stakeholders, legal professionals, and developers—using discussions, walkthroughs, whiteboarding, and iterative reviews to challenge assumptions and shape practical solutions.</p>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 24px; color: var(--text-primary);">What I Learned From the Problem</h3>
+          <div style="margin-bottom: 24px;">
+            <h5 style="color: var(--text-primary); margin-bottom: 8px;">Different roles needed different information.</h5>
+            <p style="color: var(--text-secondary); padding-left: 16px; border-left: 2px solid var(--border-glass);">A single dashboard structure could not effectively serve every user. The information hierarchy needed to reflect what each role was responsible for.</p>
+          </div>
+          <div style="margin-bottom: 24px;">
+            <h5 style="color: var(--text-primary); margin-bottom: 8px;">Workflow dependencies were easy to lose.</h5>
+            <p style="color: var(--text-secondary); padding-left: 16px; border-left: 2px solid var(--border-glass);">Tasks were often connected to other actions, documents, or people. Making these relationships visible became an important part of the experience.</p>
+          </div>
+          <div>
+            <h5 style="color: var(--text-primary); margin-bottom: 8px;">Scattered information increased cognitive load.</h5>
+            <p style="color: var(--text-secondary); padding-left: 16px; border-left: 2px solid var(--border-glass);">Users needed context across different areas of the product, which created unnecessary navigation and made it harder to understand the current state of a case.</p>
+          </div>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 16px; color: var(--text-primary);">Key Design Decision</h3>
+          <h4 style="color: var(--text-primary); margin-bottom: 16px; font-weight: 500;">Moving from feature-based navigation to role-based information architecture</h4>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">One of the key design decisions was to structure the experience around the needs of different user roles rather than treating every feature as equally important.</p>
+          <p style="color: var(--text-secondary); margin-bottom: 24px;">This allowed the interface to surface relevant tasks, information, and actions based on what the user needed to accomplish.</p>
+          
+          <div style="display: flex; flex-direction: column; align-items: center; background: var(--bg-surface); padding: 24px; border-radius: 8px; border: 1px solid var(--border-glass);">
+            <div style="text-align: center; margin-bottom: 16px;">
+              <strong style="display: block; color: var(--text-primary);">Before</strong>
+              <span style="color: var(--text-muted); font-size: 14px;">Feature-oriented / scattered areas</span>
+            </div>
+            <div style="color: var(--text-muted); margin-bottom: 16px;">↓</div>
+            <div style="text-align: center; margin-bottom: 16px;">
+              <strong style="display: block; color: var(--text-primary);">Exploration</strong>
+              <span style="color: var(--text-muted); font-size: 14px;">Role + task mapping</span>
+            </div>
+            <div style="color: var(--text-muted); margin-bottom: 16px;">↓</div>
+            <div style="text-align: center;">
+              <strong style="display: block; color: var(--text-primary);">After</strong>
+              <span style="color: var(--text-muted); font-size: 14px;">Role-based information architecture</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 24px; color: var(--text-primary);">Design Decisions</h3>
+          
+          <div style="margin-bottom: 24px;">
+            <h5 style="color: var(--text-primary); margin-bottom: 8px;">Decision 01: Role-based information architecture</h5>
+            <p style="color: var(--text-secondary);"><strong>Why:</strong> Different users interacted with the same case from different responsibilities, so the information hierarchy needed to adapt to their role.</p>
+          </div>
+          
+          <div style="margin-bottom: 24px;">
+            <h5 style="color: var(--text-primary); margin-bottom: 8px;">Decision 02: Make workflow status visible</h5>
+            <p style="color: var(--text-secondary);"><strong>Why:</strong> Users needed to understand what had happened, what was currently happening, and what needed attention next.</p>
+          </div>
+          
+          <div>
+            <h5 style="color: var(--text-primary); margin-bottom: 8px;">Decision 03: Use structured inputs instead of fragmented information</h5>
+            <p style="color: var(--text-secondary);"><strong>Why:</strong> Standardised forms and structured data reduced ambiguity and made information easier to review and act on.</p>
+          </div>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 24px; color: var(--text-primary);">Design Artifacts</h3>
+          
+          <div class="case-study-gallery" style="margin-bottom: 24px;">
+            <div class="gallery-item">
+              <span class="gallery-caption">High-fidelity UI: Translating the validated structure into reusable product patterns.</span>
+              <img src="./Projects/Legal/Dashboard.png" alt="Legal SaaS Dashboard" class="gallery-image" />
+            </div>
+            <div class="gallery-item">
+              <span class="gallery-caption">User flows: Mapping role-specific paths through the case lifecycle.</span>
+              <img src="./Projects/Legal/Plot details.png" alt="Legal SaaS Plot details" class="gallery-image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 16px; color: var(--text-primary);">My Contribution</h3>
+          <ul style="color: var(--text-secondary); line-height: 1.6; padding-left: 20px;">
+            <li>Investigated existing legal workflows and product structure.</li>
+            <li>Participated in discussions with legal professionals and stakeholders.</li>
+            <li>Mapped user roles, tasks, dependencies, and information needs.</li>
+            <li>Explored alternative information architectures and workflows.</li>
+            <li>Created paper and low-fidelity wireframes to explore solutions.</li>
+            <li>Designed role-based dashboards and key workflows.</li>
+            <li>Developed interaction patterns and UI using reusable design-system components.</li>
+            <li>Collaborated with developers to refine solutions around technical constraints.</li>
+            <li>Iterated designs based on stakeholder and development feedback.</li>
+          </ul>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 16px; color: var(--text-primary);">Impact</h3>
+          
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-glass); padding: 24px; border-radius: 8px;">
+            <div style="margin-bottom: 24px;">
+              <strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">Clearer role-based navigation</strong>
+              <span style="color: var(--text-secondary);">Information and actions were structured around the needs of different user roles.</span>
+            </div>
+            <div style="margin-bottom: 24px;">
+              <strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">More visible workflow dependencies</strong>
+              <span style="color: var(--text-secondary);">Related tasks, ownership, and deadlines became easier to understand within the workflow.</span>
+            </div>
+            <div>
+              <strong style="color: var(--text-primary); display: block; margin-bottom: 4px;">Reduced information fragmentation</strong>
+              <span style="color: var(--text-secondary);">Related case information was brought into a more connected experience.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 40px;">
+          <h3 style="margin-bottom: 16px; color: var(--text-primary);">What This Project Taught Me</h3>
+          <p style="color: var(--text-secondary);">Designing for legal professionals reinforced the importance of understanding the workflow behind the interface. The challenge wasn't simply to make individual screens easier to use—it was to make the relationships between roles, tasks, information, and decisions easier to understand.</p>
+        </div>
+
+        <div class="modal-section" style="text-align: center; margin-top: 60px; margin-bottom: 20px;">
+          <p style="color: var(--text-primary); font-weight: 500; font-size: 18px; margin-bottom: 24px;">Want to understand how I approach complex product problems?</p>
+          <div style="display: flex; justify-content: center; gap: 16px;">
+            <a href="https://www.linkedin.com/in/apurva-tadas-7441151ab/" target="_blank" class="btn btn-secondary">LinkedIn →</a>
+            <a href="#contact" class="btn btn-primary" onclick="document.getElementById('modalCloseBtn').click();">Get in touch →</a>
+          </div>
+        </div>
+      `;
     } else {
       // Standard static project modal rendering
       container.style.maxWidth = '800px';
@@ -370,23 +695,7 @@ function initCaseStudyModal() {
       const solutionsHtml = data.solutions.map(item => `<li>${item}</li>`).join('');
 
       let galleryHtml = '';
-      if (projectId === 'legal-saas') {
-        galleryHtml = `
-          <div class="modal-section">
-            <h4>Design Artifacts</h4>
-            <div class="case-study-gallery">
-              <div class="gallery-item">
-                <span class="gallery-caption">Interactive Dashboard View</span>
-                <img src="./Projects/Legal/Dashboard.png" alt="Legal SaaS Dashboard" class="gallery-image" />
-              </div>
-              <div class="gallery-item">
-                <span class="gallery-caption">Plot Details & Conveyancing Workflow</span>
-                <img src="./Projects/Legal/Plot details.png" alt="Legal SaaS Plot details" class="gallery-image" />
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (projectId === 'facility-ops') {
+      if (projectId === 'facility-ops') {
         galleryHtml = `
           <div class="modal-section">
             <h4>Design Artifacts</h4>
@@ -496,15 +805,21 @@ function initCaseStudyModal() {
 
     backdrop.classList.remove('hidden');
     document.body.style.overflow = 'hidden'; // Lock background scrolling
+    container.scrollTop = 0;
+    closeBtn.focus();
   };
 
   const closeModal = () => {
     backdrop.classList.add('hidden');
     document.body.style.overflow = ''; // Unlock background scrolling
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
   };
 
   cards.forEach(card => {
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
+      // Avoid double triggering if a nested button inside card already bubbles here
       const projectId = card.getAttribute('data-project');
       openModal(projectId);
     });
@@ -519,8 +834,25 @@ function initCaseStudyModal() {
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
+    if (backdrop.classList.contains('hidden')) return;
+    if (e.key === 'Escape') {
       closeModal();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = Array.from(
+        container.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])')
+      ).filter(el => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 }
