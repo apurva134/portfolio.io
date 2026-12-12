@@ -2,499 +2,400 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- SEO Meta Tags -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Apurva Tadas | UI/UX Product Designer | Portfolio</title>
   <meta name="description" content="Portfolio of Apurva Tadas, a UI/UX Product Designer specializing in workflow-heavy SaaS products, healthcare facility systems, and adaptive fintech mobile flows.">
   <meta name="keywords" content="UI/UX, Product Designer, Portfolio, SaaS Design, Healthcare, Legal Tech, Adaptive UX, Pune, Figma, Interaction Design">
   <meta name="author" content="Apurva Tadas">
-
-  <!-- OpenGraph Meta Tags -->
   <meta property="og:title" content="Apurva Tadas | UI/UX Product Designer">
-  <meta property="og:description" content="Simplifying complex systems through user-centered design, workflow optimization, and interactive design. Explore case studies and next-generation adaptive interfaces.">
+  <meta property="og:description" content="I design products that make messy work feel obvious. Explore case studies across legal tech, facility operations, banking, and wellbeing.">
   <meta property="og:type" content="website">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- CSS Stylesheets -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <b class="brand"><img class="av" src="./Projects/apurva-profile.jpg" alt="" width="40" height="40" decoding="async">Apurva Tadas</b>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#measure">Impact</a>
+        <a href="#experience">Experience</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/apurva-tadas-7441151ab/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme">
+          <span id="themeToggleIcon" aria-hidden="true">🌙</span>
+          <span id="themeToggleLabel">Dark</span>
+        </button>
+      </div>
+    </nav>
 
+    <header class="hero" id="top">
+      <h1>I design products that make messy work feel obvious.</h1>
+      <p class="lead">UI/UX product designer with three years across six industries. I started in customer ops, so I design for the people who live with a product every day.</p>
+      <div class="grid6 stage" aria-label="Industries and impact">
+        <div class="ind" style="--c:var(--edtech);--i:0">
+          <h3>Education technology</h3>
+          <span class="ic" aria-hidden="true">🎓</span>
+          <p class="big">Fewer clicks</p>
+          <p class="sub">Content became far easier to discover.</p>
+        </div>
+        <div class="ind" style="--c:var(--finance);--i:1">
+          <h3>Finance</h3>
+          <span class="ic" aria-hidden="true">💳</span>
+          <p class="big">Reach and conversion</p>
+          <p class="sub">Clearer journeys for more people.</p>
+        </div>
+        <div class="ind" style="--c:var(--ecom);--i:2">
+          <h3>E-commerce</h3>
+          <span class="ic" aria-hidden="true">🛒</span>
+          <p class="big">Easier print ordering</p>
+          <p class="sub">Designed for a small print business.</p>
+        </div>
+        <div class="ind" style="--c:var(--legal);--i:3">
+          <h3>Legal tech</h3>
+          <span class="ic" aria-hidden="true">⚖️</span>
+          <p class="big">Clear turnaround</p>
+          <p class="sub">Every case’s next step visible at a glance.</p>
+        </div>
+        <div class="ind" style="--c:var(--health);--i:4">
+          <h3>Healthcare</h3>
+          <span class="ic" aria-hidden="true">💊</span>
+          <p class="big">A kiosk for everyone</p>
+          <p class="sub">Medicine pick-up designed around real user volumes.</p>
+        </div>
+        <div class="ind" style="--c:var(--facility);--i:5">
+          <h3>Facility management</h3>
+          <span class="ic" aria-hidden="true">🏢</span>
+          <p class="big">Raised to resolved</p>
+          <p class="sub">One place to track what needs doing.</p>
+        </div>
+      </div>
+    </header>
 
+    <main>
+      <section id="measure">
+        <h2>How do I measure success?</h2>
+        <p class="lead">A design isn’t finished when it looks good. It’s finished when a number moves. I agree on that number before I open Figma. Where a team didn’t track it, I count what I can: clicks, steps and test results.</p>
+        <div class="cols">
+          <div class="q" style="--c:var(--edtech)">
+            <h3>Did people finish?</h3>
+            <p>Task completion and click count. If someone needs a guide to use it, the design isn’t done.</p>
+          </div>
+          <div class="q" style="--c:var(--health)">
+            <h3>Did they find it?</h3>
+            <p>Discoverability and time to first action. People can’t use what they can’t locate.</p>
+          </div>
+          <div class="q" style="--c:var(--finance)">
+            <h3>Did the business move?</h3>
+            <p>Reach, conversion and turnaround time. The result that justifies the work.</p>
+          </div>
+        </div>
+      </section>
 
-  <!-- Background Decorative Gradient Blobs -->
-  <div class="gradient-bg">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+      <section id="work">
+        <h2>Selected work</h2>
+        <p class="lead">Each project shows the result first. The full story sits one click away.</p>
+        <div class="work">
+          <article class="card wide project-card" data-project="legal-saas" id="cardLegalSaas" style="--c:var(--legal)">
+            <div class="top">
+              <div class="top-copy">
+                <small>Enterprise SaaS · Legal Tech · Workflow Design</small>
+                <h3 class="big">Legal Case Management Platform</h3>
+                <p class="outcome">Every case’s next step, task ownership, and billing context brought into one role-based view.</p>
+              </div>
+              <img
+                src="./Projects/Legal/Dashboard.png"
+                alt="Legal Case Management Platform dashboard showing payment alerts, external form approvals, team tasks, and SLA tracking"
+                class="top-shot"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="body">
+              <p class="desc">Redesigning complex legal workflows across cases, documents, tasks, billing, and role-based dashboards—helping legal professionals navigate day-to-day work with greater clarity.</p>
+              <div class="chips" aria-label="Role and focus areas">
+                <span class="chip">UX Research</span>
+                <span class="chip">Information Architecture</span>
+                <span class="chip">User Flows</span>
+                <span class="chip">Interaction Design</span>
+                <span class="chip">UI</span>
+                <span class="chip">Design System</span>
+              </div>
+              <button type="button" class="go" aria-label="View case study: Legal Case Management Platform">View case study →</button>
+            </div>
+          </article>
+
+          <article class="card project-card" data-project="facility-ops" id="cardFacilityOps" style="--c:var(--facility)">
+            <div class="top">
+              <div class="top-copy">
+                <small>Enterprise Platform · Healthcare · Data &amp; Operations</small>
+                <h3 class="big">Smart Facility Operations System</h3>
+                <p class="outcome">Centralized building health, inspection logs, and dispatch workflows to reduce coordination delays.</p>
+              </div>
+              <img
+                src="./Projects/Facility/Issue details.png"
+                alt="Smart Facility Operations System screen displaying hospital issues and an issue details panel with technician assignment and activity timeline"
+                class="top-shot"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="body">
+              <p class="desc">Designing an operational platform that brings building information, maintenance workflows, inspections, and facility insights into one connected experience.</p>
+              <div class="chips" aria-label="Role and focus areas">
+                <span class="chip">Product Thinking</span>
+                <span class="chip">Information Architecture</span>
+                <span class="chip">Dashboard Design</span>
+                <span class="chip">Workflow Design</span>
+                <span class="chip">Interaction Design</span>
+              </div>
+              <button type="button" class="go" aria-label="View case study: Smart Facility Operations System">View case study →</button>
+            </div>
+          </article>
+
+          <article class="card project-card" data-project="smart-banking" id="cardSmartBanking" style="--c:var(--finance)">
+            <div class="top">
+              <div class="top-copy">
+                <small>AI Product · Conversational UX · Financial Services</small>
+                <h3 class="big">Smart Banking App</h3>
+                <p class="outcome">Contextual banking views that adapt hierarchy around urgent user concerns without extra navigation.</p>
+              </div>
+              <img
+                src="./Projects/Bank/salary-wait.png"
+                alt="Smart Banking App mobile screen highlighting expected salary in transit, upcoming bill reminders, and contextual assistance"
+                class="top-shot"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="body">
+              <p class="desc">Exploring how AI can support everyday banking decisions through contextual assistance, proactive insights, and simpler interactions.</p>
+              <div class="chips" aria-label="Role and focus areas">
+                <span class="chip">Product Concept</span>
+                <span class="chip">UX Strategy</span>
+                <span class="chip">Interaction Design</span>
+                <span class="chip">AI Experience Design</span>
+              </div>
+              <button type="button" class="go" aria-label="View case study: Smart Banking App">View case study →</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="experiments-header">
+          <h3>Experiments &amp; Concepts</h3>
+        </div>
+        <div class="work experiments-work">
+          <article class="card wide project-card" data-project="hope" id="cardHope" style="--c:var(--health)">
+            <div class="top">
+              <div class="top-copy">
+                <small>Wellbeing Concept</small>
+                <h3 class="big">Hope: A Wellbeing Concept</h3>
+                <p class="outcome">Replaced streak pressure with a living garden metaphor and privacy-first support circles.</p>
+              </div>
+              <img
+                src="./Projects/Hope/HomeScreen.png"
+                alt="Hope Wellbeing Concept home screen displaying a growing seedling garden, daily mood check-in, and gentle self-care prompt"
+                class="top-shot"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="body">
+              <p class="desc">Reimagined emotional tracking — garden metaphor over numbers and streaks.</p>
+              <div class="chips" aria-label="Tags">
+                <span class="chip">Wellbeing</span>
+                <span class="chip">Mobile Design</span>
+                <span class="chip">User Journey</span>
+                <span class="chip">Support Circle</span>
+              </div>
+              <button type="button" class="go" aria-label="View case study: Hope Wellbeing Concept">View case study →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience, as four lessons</h2>
+        <p class="lead">My resume lists the roles. Open each one to see what I walked into, what I changed and what stayed with me.</p>
+        <div class="roles">
+          <details open style="--c:var(--legal)" id="expXperate">
+            <summary><strong>Xperate — UI UX Product Designer</strong><span>03/2025 – Present</span></summary>
+            <div class="three">
+              <div>
+                <h4>Walked into</h4>
+                <p>Workflow-heavy legal tech and SaaS products with fragmented email exchanges, manual data errors, and cross-team turnaround ambiguity.</p>
+              </div>
+              <div>
+                <h4>Changed</h4>
+                <p>Redesigned legal conveyancing workflows into system-driven experiences, mapped cross-team dependencies, built role-based dashboards, and standardized form-driven data inputs.</p>
+              </div>
+              <div>
+                <h4>Carry forward</h4>
+                <p>Mapping dependencies and standardizing inputs turns complex, multi-role workflows into predictable systems.</p>
+              </div>
+            </div>
+          </details>
+
+          <details style="--c:var(--facility)" id="expBanao">
+            <summary><strong>BANAO Tech. — UX and UI Designer</strong><span>09/2023 – 02/2025</span></summary>
+            <div class="three">
+              <div>
+                <h4>Walked into</h4>
+                <p>Diverse client applications across Healthcare, Finance, Management Tools, and E-commerce needing end-to-end UX clarity and stronger usability.</p>
+              </div>
+              <div>
+                <h4>Changed</h4>
+                <p>Led full-cycle design workflows from user research and usability audits to wireframing, interactive prototyping, brand-aligned UI patterns, and client handoff.</p>
+              </div>
+              <div>
+                <h4>Carry forward</h4>
+                <p>Usability audits and direct client alignment connect user needs cleanly with business milestones.</p>
+              </div>
+            </div>
+          </details>
+
+          <details style="--c:var(--finance)" id="expHcl">
+            <summary><strong>HCL Technologies — Analyst</strong><span>09/2020 – 11/2022</span></summary>
+            <div class="three">
+              <div>
+                <h4>Walked into</h4>
+                <p>A dynamic customer operations environment where users ran into recurring product barriers and day-to-day frustrations.</p>
+              </div>
+              <div>
+                <h4>Changed</h4>
+                <p>Practiced active listening and empathetic dialogue to resolve customer frustrations, and communicated recurring usage issues back to internal teams.</p>
+              </div>
+              <div>
+                <h4>Carry forward</h4>
+                <p>Hearing real user struggles firsthand builds the empathy needed to spot product gaps before designing.</p>
+              </div>
+            </div>
+          </details>
+
+          <details style="--c:var(--health)" id="expColossal">
+            <summary><strong>Colossal Events Pvt. Ltd. — Customer Service Executive</strong><span>05/2018 – 12/2019</span></summary>
+            <div class="three">
+              <div>
+                <h4>Walked into</h4>
+                <p>Front-line client support handling incoming customer queries and operational requests for event clients.</p>
+              </div>
+              <div>
+                <h4>Changed</h4>
+                <p>Managed customer queries and requests directly end-to-end, turning client questions into clear resolutions.</p>
+              </div>
+              <div>
+                <h4>Carry forward</h4>
+                <p>Built the habit of understanding user needs quickly and resolving problems directly.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="approach">
+        <h2>How I approach design</h2>
+        <p class="lead">Pick a stage to see the question I ask and what I make.</p>
+        <div class="tabs" role="tablist" aria-label="Design stages">
+          <button type="button" role="tab" aria-selected="true" aria-controls="p0" id="t0" tabindex="0">Listen</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="p1" id="t1" tabindex="-1">Map the mess</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Sketch and test</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Ship small</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">Measure</button>
+        </div>
+        <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+          <div><h4>The question</h4><p class="ask">What is actually slowing people down?</p></div>
+          <div><h4>What I make</h4><p>Interview notes and a list of the real complaints, in users’ own words.</p></div>
+          <div><h4>Done when</h4><p>I can describe the problem without mentioning a solution.</p></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+          <div><h4>The question</h4><p class="ask">Where does the work get stuck?</p></div>
+          <div><h4>What I make</h4><p>A workflow map showing every handoff, wait and workaround.</p></div>
+          <div><h4>Done when</h4><p>The team agrees on the one bottleneck to fix first.</p></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <div><h4>The question</h4><p class="ask">Can a first-time user do this alone?</p></div>
+          <div><h4>What I make</h4><p>Rough flows and clickable prototypes, tested with real users early.</p></div>
+          <div><h4>Done when</h4><p>Users finish the key task without help.</p></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <div><h4>The question</h4><p class="ask">What’s the smallest version that helps?</p></div>
+          <div><h4>What I make</h4><p>Clear specs and components that developers can build without guessing.</p></div>
+          <div><h4>Done when</h4><p>The first version is live and people are using it.</p></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <div><h4>The question</h4><p class="ask">Did the number move?</p></div>
+          <div><h4>What I make</h4><p>A before and after view of clicks, completion, conversion or turnaround.</p></div>
+          <div><h4>Done when</h4><p>The result is clear enough to share with the whole team.</p></div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>A little about me</h2>
+        <p class="lead">Outside Figma, I’m collecting ideas for the next thing I design.</p>
+        <div class="me">
+          <img src="./Projects/apurva-profile.jpg" alt="Portrait of Apurva Tadas, smiling, wearing clear-framed glasses and a white embroidered kurta" width="180" height="180" loading="lazy" decoding="async">
+          <p>Hi, I’m Apurva. I started in customer ops, where I kept hearing the same problems from users, and moved into design to fix them at the source.</p>
+        </div>
+        <div class="bento">
+          <div class="tile" style="--c:var(--ecom)">
+            <h3><span aria-hidden="true">✍️</span>I write small posts</h3>
+            <p>Short notes on things I’ve learned from design problems.</p>
+            <div class="tile-currently">
+              <em><a href="https://www.linkedin.com/in/apurva-tadas-7441151ab/" target="_blank" rel="noopener noreferrer">Latest: Read my posts on LinkedIn</a></em>
+            </div>
+          </div>
+          <div class="tile" style="--c:var(--facility)">
+            <h3><span aria-hidden="true">📱</span>I try other apps</h3>
+            <p>I check how other apps and experiences handle onboarding, empty states and small moments of delight.</p>
+            <div class="tile-currently">
+              <em>Recently: Duolingo</em>
+              <span class="tile-note">How it turns a daily habit into a game.</span>
+            </div>
+          </div>
+          <div class="tile" style="--c:var(--legal)">
+            <h3><span aria-hidden="true">🎧</span>I listen to podcasts</h3>
+            <p>Product, design and the occasional completely unrelated rabbit hole.</p>
+            <div class="tile-currently">
+              <em><a href="https://youtu.be/mUXFVtUXCHA?si=60KTXxk0PkP31HLv" target="_blank" rel="noopener noreferrer">The Neuroscience Behind Products That Change Behaviour</a></em>
+            </div>
+          </div>
+          <div class="tile" style="--c:var(--edtech)">
+            <h3><span aria-hidden="true">📚</span>I read books</h3>
+            <p>Anything that helps me understand how people think and decide.</p>
+            <div class="tile-currently">
+              <em>Reading now: The Compound Effect</em>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <h2>Let’s talk about your messy workflow.</h2>
+      <div class="links">
+        <a href="mailto:apurva.naik13493@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/apurva-tadas-7441151ab/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <p class="copyright">&copy; 2026 Apurva Tadas. All rights reserved.</p>
+    </footer>
   </div>
 
-  <!-- Header & Navigation -->
-  <header class="main-header" id="mainHeader">
-    <div class="header-container">
-      <a href="#" class="logo" id="logoLink">
-        <span class="logo-accent">apurva</span>.tadas
-      </a>
-      
-      <nav class="nav-menu" id="navMenu">
-        <a href="#projects" class="nav-link">Work</a>
-        <a href="#about-me" class="nav-link">About</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <a href="https://www.linkedin.com/in/apurva-tadas-7441151ab/" class="nav-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </nav>
-
-      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Main Content Wrapper -->
-  <main class="content-wrapper">
-
-    <!-- Hero Section -->
-    <section id="about" class="hero-section">
-      <div class="container hero-container">
-        <div class="hero-text-content">
-          <div class="status-badge" id="statusBadge">
-            <span class="pulse-indicator"></span>
-            UI/UX · Product Design · SaaS
-          </div>
-          <h1 class="hero-title" style="margin-bottom: 12px;">Apurva Tadas</h1>
-          <h2 class="highlight-text" style="font-size: 28px; line-height: 1.4; font-weight: 700; margin-bottom: 24px; font-family: var(--font-title);">
-            UI/UX Designer designing clarity into complex products.
-          </h2>
-          <p class="hero-subtitle" style="margin-bottom: 16px;">
-            I design intuitive, scalable experiences for complex SaaS and enterprise products—turning complicated workflows, data, and business requirements into experiences that are easier to understand and use.
-          </p>
-          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 40px; font-weight: 500;">
-            3+ years in UI/UX · 5 years across technology & customer-facing roles · Pune, India
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary" id="btnViewProjects">View My Work</a>
-            <a href="#contact" class="btn btn-secondary" id="btnContactMe">Get in Touch</a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-card glass-panel" id="heroVisualCard">
-            <div class="card-header-dots">
-              <span class="dot-red"></span>
-              <span class="dot-yellow"></span>
-              <span class="dot-green"></span>
-            </div>
-            <div class="hero-card-body">
-              <div class="profile-intro">
-                <span class="label">ROLE</span>
-                <h3>UI/UX Product Designer</h3>
-                <span class="label">LOCATION</span>
-                <p>Pune, India</p>
-                <span class="label">CORE PHILOSOPHY</span>
-                <p>"Good design scales complex systems without overwhelming the user."</p>
-              </div>
-              <div class="design-system-preview">
-                <div class="tag-row">
-                  <span class="badge">SaaS Design</span>
-                  <span class="badge">Workflow Opt.</span>
-                  <span class="badge">Adaptive UX</span>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Positioning Statement -->
-    <section class="section-padding" style="padding-top: 60px; padding-bottom: 60px; text-align: center; background: rgba(0, 0, 0, 0.25); border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass);">
-      <div class="container">
-        <h3 style="font-family: var(--font-title); font-size: 26px; font-weight: 700; margin-bottom: 16px;">I enjoy solving problems that aren't simple.</h3>
-        <p style="font-size: 17px; color: var(--text-secondary); max-width: 800px; margin: 0 auto; line-height: 1.6;">My work focuses on complex products, workflow-heavy systems, and experiences where information needs to be clear, structured, and actionable.</p>
-      </div>
-    </section>
-
-
-
-    <!-- Experience Section -->
-    <section id="experience" class="section-padding">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Career Journey</span>
-          <h2>Professional Experience</h2>
-          <p>My experience spans workflow-heavy SaaS, enterprise platforms, and customer-facing technology roles.</p>
-        </div>
-
-        <div class="timeline" id="timelineContainer">
-          
-          <!-- Role 1: Xperate -->
-          <div class="timeline-item glass-panel" id="expXperate">
-            <div class="timeline-marker"></div>
-            <div class="timeline-header">
-              <span class="timeline-date">03/2025 - Present</span>
-              <h3>UI UX Product Designer</h3>
-              <h4 class="company-name">Xperate</h4>
-            </div>
-            <div class="timeline-body">
-              <p>Designing workflow-heavy SaaS products and legal tech systems. Focused on mapping cross-team dependencies and optimizing interfaces for clarity.</p>
-              <ul class="timeline-bullets">
-                <li>Redesigned legal conveyancing workflows into system-driven experiences, increasing task visibility.</li>
-                <li>Mapped intricate team dependencies, reducing turnaround ambiguity across cross-functional units.</li>
-                <li>Built role-based dashboard architectures with contextual indicators for accelerated decision-making.</li>
-                <li>Created standardized, form-driven data inputs to replace fragmented email exchanges and manual errors.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Role 2: BANAO Tech -->
-          <div class="timeline-item glass-panel" id="expBanao">
-            <div class="timeline-marker"></div>
-            <div class="timeline-header">
-              <span class="timeline-date">09/2023 - 02/2025</span>
-              <h3>UX and UI Designer</h3>
-              <h4 class="company-name">BANAO Tech.</h4>
-            </div>
-            <div class="timeline-body">
-              <p>Designed end-to-end user experiences for diverse applications in Healthcare, Finance, Management Tools, and E-commerce.</p>
-              <ul class="timeline-bullets">
-                <li>Contributed to full-cycle design workflows, spanning user research, wireframing, interactive prototyping, and final handoff.</li>
-                <li>Conducted thorough UI/UX usability audits across projects to optimize key flows.</li>
-                <li>Collaborated closely with marketing teams to align core branding with final product UI patterns.</li>
-                <li>Presented solutions to clients, successfully aligning user needs with business milestones.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Role 3: HCL Technologies -->
-          <div class="timeline-item glass-panel" id="expHcl">
-            <div class="timeline-marker"></div>
-            <div class="timeline-header">
-              <span class="timeline-date">09/2020 - 11/2022</span>
-              <h3>Analyst</h3>
-              <h4 class="company-name">HCL Technologies</h4>
-            </div>
-            <div class="timeline-body">
-              <p>Worked in a dynamic customer operations environment, building core foundations in user empathy, client collaboration, and problem-solving.</p>
-              <ul class="timeline-bullets">
-                <li>Honed skills in active listening and empathetic dialogue by addressing diverse customer frustrations.</li>
-                <li>Identified customer usage barriers and communicated recurring product issues back to internal teams.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Role 4: Colossal Events -->
-          <div class="timeline-item glass-panel" id="expColossal">
-            <div class="timeline-marker"></div>
-            <div class="timeline-header">
-              <span class="timeline-date">05/2018 - 12/2019</span>
-              <h3>Customer Service Executive</h3>
-              <h4 class="company-name">Colossal Events Pvt. Ltd.</h4>
-            </div>
-            <div class="timeline-body">
-              <p>Handled customer queries and requests for event clients, building the habit of understanding user needs and resolving problems directly.</p>
-            </div>
-          </div>
-          
-
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Case Studies Section -->
-    <section id="projects" class="section-padding section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Featured Work</span>
-          <h2>Selected Work</h2>
-          <p>A selection of projects where I worked across UX, UI, workflows, information architecture, and product thinking.</p>
-        </div>
-
-        <div class="projects-grid">
-          
-          <!-- Project 1: Legal SaaS -->
-          <div class="project-card" data-project="legal-saas" id="cardLegalSaas">
-            <div class="project-img-wrapper">
-              <img src="./Projects/Legal/Dashboard.png" alt="Legal Case Management Dashboard" class="project-cover-img" />
-              <span class="project-category" style="width: auto; max-width: 90%;">Enterprise SaaS · Legal Tech · Workflow Design</span>
-            </div>
-            <div class="project-content">
-              <h3>Legal Case Management Platform</h3>
-              <p class="project-desc">Redesigning complex legal workflows across cases, documents, tasks, billing, and role-based dashboards—helping legal professionals navigate day-to-day work with greater clarity.</p>
-              <div class="project-tags">
-                <span style="background:none; border:none; padding:0; box-shadow:none; font-size:13px; color:var(--text-muted); pointer-events:none;"><strong>My role:</strong> UX Research · Information Architecture · User Flows · Interaction Design · UI · Design System</span>
-              </div>
-              <button class="project-link" aria-label="Read Case Study: Legal Case Management Platform">View Case Study →</button>
-            </div>
-          </div>
-
-          <!-- Project 2: Facility Operations -->
-          <div class="project-card" data-project="facility-ops" id="cardFacilityOps">
-            <div class="project-img-wrapper">
-              <img src="./Projects/Facility/Issue details.png" alt="Smart Facility Operations System" class="project-cover-img" />
-              <span class="project-category" style="width: auto; max-width: 90%;">Enterprise Platform · Healthcare · Data & Operations</span>
-            </div>
-            <div class="project-content">
-              <h3>Smart Facility Operations System</h3>
-              <p class="project-desc">Designing an operational platform that brings building information, maintenance workflows, inspections, and facility insights into one connected experience.</p>
-              <div class="project-tags">
-                <span style="background:none; border:none; padding:0; box-shadow:none; font-size:13px; color:var(--text-muted); pointer-events:none;"><strong>My role:</strong> Product Thinking · Information Architecture · Dashboard Design · Workflow Design · Interaction Design</span>
-              </div>
-              <button class="project-link" aria-label="Read Case Study: Smart Facility Operations System">View Case Study →</button>
-            </div>
-          </div>
-
-          <!-- Project 3: Smart Banking App -->
-          <div class="project-card" data-project="smart-banking" id="cardSmartBanking">
-            <div class="project-img-wrapper">
-              <img src="./Projects/Bank/salary-wait.png" alt="Smart Banking App Adaptive UX" class="project-cover-img" />
-              <span class="project-category" style="width: auto; max-width: 90%;">AI Product · Conversational UX · Financial Services</span>
-            </div>
-            <div class="project-content">
-              <h3>Smart Banking App</h3>
-              <p class="project-desc">Exploring how AI can support everyday banking decisions through contextual assistance, proactive insights, and simpler interactions.</p>
-              <div class="project-tags">
-                <span style="background:none; border:none; padding:0; box-shadow:none; font-size:13px; color:var(--text-muted); pointer-events:none;"><strong>My role:</strong> Product Concept · UX Strategy · Interaction Design · AI Experience Design</span>
-              </div>
-              <button class="project-link" aria-label="Read Case Study: Smart Banking App">View Case Study →</button>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="section-header" style="margin-top: 60px;">
-          <h3 style="font-family: var(--font-title); font-size: 24px; font-weight: 700;">Experiments & Concepts</h3>
-        </div>
-
-        <div class="projects-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 400px)); justify-content: start;">
-          <!-- Project 4: Hope Wellbeing -->
-          <div class="project-card" data-project="hope" id="cardHope">
-            <div class="project-img-wrapper">
-              <img src="./Projects/Hope/HomeScreen.png" alt="Hope Wellbeing Concept" class="project-cover-img" />
-              <span class="project-category" style="width: auto; max-width: 90%;">Wellbeing Concept</span>
-            </div>
-            <div class="project-content">
-              <h3>Hope: A Wellbeing Concept</h3>
-              <p class="project-desc">Reimagined emotional tracking — garden metaphor over numbers and streaks.</p>
-              <div class="project-tags">
-                <span>Wellbeing</span>
-                <span>Mobile Design</span>
-                <span>User Journey</span>
-                <span>Support Circle</span>
-              </div>
-              <button class="project-link" aria-label="Read Case Study: Hope Wellbeing Concept">View Case Study →</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- What I Work On Section -->
-    <section class="section-padding">
-      <div class="container">
-        <div class="section-header" style="margin-bottom: 40px;">
-          <h2>What I Work On</h2>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
-          <div class="glass-panel" style="padding: 24px; border: 1px solid var(--border-glass);">
-            <h4 style="margin-bottom: 8px; font-size: 16px;">Complex Workflows</h4>
-            <p style="font-size: 14px; color: var(--text-secondary);">Multi-step processes, dependencies, approvals, and task-based experiences.</p>
-          </div>
-          <div class="glass-panel" style="padding: 24px; border: 1px solid var(--border-glass);">
-            <h4 style="margin-bottom: 8px; font-size: 16px;">Enterprise & SaaS Products</h4>
-            <p style="font-size: 14px; color: var(--text-secondary);">Role-based platforms, operational tools, dashboards, and workflow-heavy systems.</p>
-          </div>
-          <div class="glass-panel" style="padding: 24px; border: 1px solid var(--border-glass);">
-            <h4 style="margin-bottom: 8px; font-size: 16px;">Information Architecture</h4>
-            <p style="font-size: 14px; color: var(--text-secondary);">Structuring complex information so users can find what they need and understand what to do next.</p>
-          </div>
-          <div class="glass-panel" style="padding: 24px; border: 1px solid var(--border-glass);">
-            <h4 style="margin-bottom: 8px; font-size: 16px;">Design Systems</h4>
-            <p style="font-size: 14px; color: var(--text-secondary);">Creating reusable patterns and consistent experiences across products and workflows.</p>
-          </div>
-          <div class="glass-panel" style="padding: 24px; border: 1px solid var(--border-glass);">
-            <h4 style="margin-bottom: 8px; font-size: 16px;">AI-Enabled Experiences</h4>
-            <p style="font-size: 14px; color: var(--text-secondary);">Exploring practical ways AI can reduce cognitive load, surface useful insights, and support decision-making.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How I Approach Design Section -->
-    <section class="section-padding section-alt">
-      <div class="container">
-        <div class="section-header" style="margin-bottom: 40px;">
-          <h2>How I Approach Design</h2>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px;">
-          <div>
-            <h4 style="margin-bottom: 8px; font-size: 16px; color: var(--text-primary);">Understand</h4>
-            <p style="font-size: 14px; color: var(--text-secondary);">I start by understanding the users, business context, existing workflows, and constraints before jumping into solutions.</p>
-          </div>
-          <div>
-            <h4 style="margin-bottom: 8px; font-size: 16px; color: var(--text-primary);">Collaborate</h4>
-            <p style="font-size: 14px; color: var(--text-secondary);">I work closely with stakeholders, developers, and domain experts to align on problems, challenge assumptions, and shape practical solutions together.</p>
-          </div>
-          <div>
-            <h4 style="margin-bottom: 8px; font-size: 16px; color: var(--text-primary);">Simplify</h4>
-            <p style="font-size: 14px; color: var(--text-secondary);">I break complex processes into clearer information structures, workflows, and interactions—looking for friction, repetition, dependencies, and information gaps.</p>
-          </div>
-          <div>
-            <h4 style="margin-bottom: 8px; font-size: 16px; color: var(--text-primary);">Design & Validate</h4>
-            <p style="font-size: 14px; color: var(--text-secondary);">I translate insights into flows, wireframes, prototypes, and UI, then iterate through feedback, usability checks, and engineering constraints.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Me Section -->
-    <section id="about-me" class="section-padding">
-      <div class="container">
-        <div class="section-header" style="margin-bottom: 24px;">
-          <h2>A Little About Me</h2>
-        </div>
-        <div style="max-width: 800px; color: var(--text-secondary); font-size: 16px; line-height: 1.7;">
-          <p style="margin-bottom: 16px;">I'm a UI/UX Designer who enjoys working on products where the problem isn't immediately obvious.</p>
-          <p style="margin-bottom: 16px;">My background in customer-facing and technology roles taught me to listen closely to users, understand the root of a problem, and work across different perspectives. Today, I apply that experience to designing complex digital products and workflows.</p>
-          <p style="margin-bottom: 16px;">I'm particularly interested in product design, enterprise SaaS, design systems, and the evolving role of AI in UX.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Key Skills & Credentials Section (Hidden as per final order) -->
-    <section class="section-padding" style="display: none;">
-      <div class="container">
-        
-        <div class="skills-credentials-grid">
-          
-          <!-- Key Skills -->
-          <div class="skills-block">
-            <h3 class="block-title" style="text-transform: uppercase; font-size: 13px; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 20px;">Core Tools and Methods</h3>
-            <div class="skills-groups">
-              
-              <div class="skill-group">
-                <span class="skill-group-label">Design Tools</span>
-                <div class="skill-chips">
-                  <span class="skill-chip">Figma</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-label">Methods</span>
-                <div class="skill-chips">
-                  <span class="skill-chip">Workflow Mapping</span>
-                  <span class="skill-chip">Systems Thinking</span>
-                  <span class="skill-chip">Heuristic Evaluation</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-label">Specialities</span>
-                <div class="skill-chips">
-                  <span class="skill-chip">Role-Based Dashboards</span>
-                  <span class="skill-chip">WCAG Accessibility</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <span class="skill-group-label">Collaboration</span>
-                <div class="skill-chips">
-                  <span class="skill-chip">Stakeholder Presentations</span>
-                  <span class="skill-chip">Cross-functional Collaboration</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Credentials -->
-          <div class="credentials-block">
-            <h3 class="block-title">Certifications & Languages</h3>
-            
-            <div class="credentials-list">
-              <div class="credential-item">
-                <span class="credential-icon">🎓</span>
-                <div>
-                  <h4>User Experience Design Certificate</h4>
-                  <p>Google Professional Certification</p>
-                </div>
-              </div>
-
-              <div class="credential-item">
-                <span class="credential-icon">🚀</span>
-                <div>
-                  <h4>Career Accelerator Program</h4>
-                  <p>Product Design Strategy & Execution</p>
-                </div>
-              </div>
-
-              <div class="credential-item">
-                <span class="credential-icon">📝</span>
-                <div>
-                  <h4>Profile Builder Series</h4>
-                  <p>Design Leadership & Presentation</p>
-                </div>
-              </div>
-
-              <div class="credential-item">
-                <span class="credential-icon">💬</span>
-                <div>
-                  <h4>Languages Spoken</h4>
-                  <p>English, Hindi, Marathi</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Contact & Footer Section -->
-    <section id="contact" class="section-padding section-alt footer-section" style="padding-bottom: 40px;">
-      <div class="container">
-        
-        <div class="footer-layout" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; margin-bottom: 60px;">
-          <div>
-            <h2 style="margin-bottom: 8px;">Apurva Tadas</h2>
-            <p style="color: var(--text-secondary);">UI/UX Designer designing clarity into complex products.</p>
-          </div>
-          <div style="display: flex; gap: 24px; font-weight: 500;">
-            <a href="https://www.linkedin.com/in/apurva-tadas-7441151ab/" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); text-decoration: none;">LinkedIn</a>
-            <span style="color: var(--text-muted);">·</span>
-            <a href="mailto:apurva.naik13493@gmail.com" style="color: var(--text-primary); text-decoration: none;">Email</a>
-          </div>
-        </div>
-
-        <div class="footer-bottom" style="border-top: 1px solid var(--border-glass); padding-top: 24px; text-align: center; justify-content: center; display: flex;">
-          <p class="copyright" style="margin: 0;">&copy; 2026 Apurva Tadas. All rights reserved.</p>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
   <!-- Modal Backdrop for Case Studies -->
-  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal-container glass-panel" id="modalContainer">
-      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close case study details">&times;</button>
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="Case study details">
+    <div class="modal-container" id="modalContainer" tabindex="-1">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close case study details">&times;</button>
       <div class="modal-content-area" id="modalContentArea">
         <!-- Content injected dynamically via app.js -->
       </div>
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="app.js"></script>
 </body>
 </html>
