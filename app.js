@@ -237,12 +237,10 @@ const CASE_STUDIES = {
     ],
     impact: 'Demonstrated how adaptive interfaces can proactively address user anxiety and reduce unnecessary navigation friction.'
   },
-  'hope': {
-    category: 'Wellbeing App Concept',
-    title: 'Hope: A Wellbeing Concept',
-    duration: '3 Months',
-    role: 'Product Designer',
-    industry: 'Mental Health & Self-Care'
+  'beyond-the-queue': {
+    category: 'Healthcare · Independent UX Exploration · Accessibility',
+    title: 'Beyond the Queue',
+    subtitle: 'Designing a more informed and accessible OPD waiting experience.'
   }
 };
 
@@ -259,7 +257,7 @@ function initCaseStudyModal() {
     'legal-saas': 'var(--legal)',
     'facility-ops': 'var(--facility)',
     'smart-banking': 'var(--finance)',
-    'hope': 'var(--health)'
+    'beyond-the-queue': 'var(--health)'
   };
   let lastFocusedEl = null;
 
@@ -320,145 +318,208 @@ function initCaseStudyModal() {
 
       // Set up the dynamic toggles
       initBankingDemoInteractivity();
-    } else if (projectId === 'hope') {
-      container.style.maxWidth = '900px';
+    } else if (projectId === 'beyond-the-queue') {
+      container.style.maxWidth = '920px';
       contentArea.innerHTML = `
         <div class="modal-header">
           <span class="category">${data.category}</span>
           <h2>${data.title}</h2>
-          <div class="modal-meta-row">
-            <span>Role: <strong>${data.role}</strong></span>
-            <span>Duration: <strong>${data.duration}</strong></span>
-            <span>Industry: <strong>${data.industry}</strong></span>
+          <p style="margin-top: 0.35rem; font-size: 1.08rem; color: var(--muted);">${data.subtitle}</p>
+        </div>
+
+        <figure class="btq-figure">
+          <img src="./Projects/Queue/waiting-hall.jpg" alt="Patients waiting in a hospital OPD hall with a queue display showing token A-42 and the next tokens" loading="lazy" decoding="async" />
+          <figcaption>Context images are AI-generated illustrations. The interface screens are my own designs.</figcaption>
+        </figure>
+
+        <div class="modal-section">
+          <h3>1. Project overview</h3>
+          <p>Beyond the Queue is an independent UX exploration focused on how patients experience waiting in a hospital’s Outpatient Department (OPD). Patients depend on registration counters, token numbers, verbal announcements and staff communication to understand their turn. But a token does not tell them how long the wait will be, whether the queue has changed, or what to do if the doctor becomes unavailable.</p>
+          <div class="tw">
+            <table class="btq-table">
+              <thead>
+                <tr><th>Item</th><th>Detail</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Project type</strong></td><td>Independent UX exploration</td></tr>
+                <tr><td><strong>Domain</strong></td><td>Healthcare / High-stakes UX</td></tr>
+                <tr><td><strong>Focus</strong></td><td>OPD queue and waiting experience</td></tr>
+                <tr><td><strong>Primary users</strong></td><td>Patients and accompanying caregivers</td></tr>
+                <tr><td><strong>Touchpoints</strong></td><td>Public display, mobile interface and staff assistance</td></tr>
+                <tr><td><strong>Design focus</strong></td><td>Information clarity, accessibility and decision support</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="modal-section">
-          <h4>The Core Idea</h4>
-          <p><strong>A quiet companion for everyday wellbeing.</strong></p>
-          <p>What if emotional growth didn't have to be measured in streaks? Hope is a wellbeing concept that visualizes emotional growth as a living garden. Instead of rewarding consistency with numbers, it celebrates small moments of care—while helping trusted people become better supporters without compromising privacy.</p>
+          <h3>2. Why is this a problem?</h3>
+          <p>A queue provides an order of service, but it doesn’t necessarily provide information.</p>
+          <p>Consider a patient who arrives at a hospital with an appointment or registers as a walk-in patient. They receive a token and sit in the waiting area. They may have questions throughout the experience:</p>
+          <ul class="btq-list">
+            <li>How many patients are ahead of me?</li>
+            <li>Is the queue moving?</li>
+            <li>Has my turn been called?</li>
+            <li>Has the doctor been delayed?</li>
+            <li>Has the consultation room changed?</li>
+            <li>What happens if the doctor is unavailable?</li>
+          </ul>
+          <p>These questions are not just about convenience. In a healthcare environment, uncertainty can lead to missed turns, repeated enquiries, confusion and unnecessary movement between counters.</p>
+          <p>The problem I wanted to explore was the information gap between receiving a token and actually reaching the doctor.</p>
         </div>
 
-        <div class="hope-pillars-grid">
-          <div class="hope-pillar-card">
-            <h5>🌱 Grow</h5>
-            <p>Your garden grows with small acts of care.</p>
+        <div class="modal-section">
+          <h3>3. What problem did I initially think we were solving?</h3>
+          <p>Initially, I looked at the OPD experience as a queue-management problem. But the more I broke down the experience, the more I realised that simply displaying token numbers would not address the entire problem. There were several connected challenges:</p>
+          <ol class="btq-list">
+            <li><strong>Limited queue visibility:</strong> Patients may know their token number but have little information about queue progress.</li>
+            <li><strong>Dependence on verbal communication:</strong> Patients may rely on announcements or repeatedly ask staff for updates.</li>
+            <li><strong>Changes are difficult to communicate:</strong> Delays, room changes or doctor unavailability can disrupt the expected journey.</li>
+            <li><strong>Different accessibility needs:</strong> Not every patient can depend on a smartphone, read small text or hear announcements clearly.</li>
+          </ol>
+          <p>This shifted my focus from displaying a queue to designing a communication experience around it.</p>
+        </div>
+
+        <div class="modal-section">
+          <h3>4. Narrowing the scope</h3>
+          <p>A hospital OPD involves registration, appointments, doctors, nurses, emergency cases, rooms and administration. Redesigning all of it would be too broad, so I focused on the waiting experience, from registration to reaching the doctor.</p>
+          <div class="flow" aria-label="OPD waiting journey">
+            <span>Registration / Appointment</span>
+            <span aria-hidden="true">→</span>
+            <span>Token generation</span>
+            <span aria-hidden="true">→</span>
+            <span class="on">Waiting and queue updates (design focus)</span>
+            <span aria-hidden="true">→</span>
+            <span>Turn notification</span>
+            <span aria-hidden="true">→</span>
+            <span>Consultation</span>
           </div>
-          <div class="hope-pillar-card">
-            <h5>🤝 Support</h5>
-            <p>Invite trusted people into your journey.</p>
-          </div>
-          <div class="hope-pillar-card">
-            <h5>🔒 Privacy</h5>
-            <p>Share only the garden, not the journals.</p>
-          </div>
-          <div class="hope-pillar-card">
-            <h5>✨ Celebrate</h5>
-            <p>Small steps are honored and recognized.</p>
+          <p>Appointment patients book online, then check in to activate a queue token. Walk-in patients register at the hospital and receive a token. An appointment time and an actual queue position are not necessarily the same thing.</p>
+        </div>
+
+        <div class="modal-section">
+          <h3>5. Understanding different users</h3>
+          <p>These are design segments for the exploration, not validated research personas. A smartphone should not be required to access basic queue information.</p>
+          <div class="tw">
+            <table class="btq-table">
+              <thead>
+                <tr><th>User segment</th><th>Main concern</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Elderly patients</strong></td><td>Clear instructions, readable information and assistance</td></tr>
+                <tr><td><strong>Visual impairments</strong></td><td>Accessible text, contrast and audio alternatives</td></tr>
+                <tr><td><strong>Hearing impairments</strong></td><td>Visual notifications instead of audio-only announcements</td></tr>
+                <tr><td><strong>Unfamiliar with digital services</strong></td><td>Simple language and staff-assisted options</td></tr>
+                <tr><td><strong>Accompanying caregivers</strong></td><td>Understanding queue progress and changes</td></tr>
+                <tr><td><strong>Limited mobility</strong></td><td>Avoiding unnecessary movement and repeated enquiries</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="modal-section">
-          <h4>The Problem & Competitor Landscape</h4>
-          <p>Most wellbeing apps ask people to complete habits, maintain streaks, or log emotions. While these approaches can help, they often make wellbeing feel like another task to manage. We wanted to explore a calmer question: What if growth simply happened in the background?</p>
-          
-          <table class="competitor-table">
-            <thead>
-              <tr>
-                <th>App</th>
-                <th>Core Focus</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Calm</strong></td>
-                <td>Meditation & sleep</td>
-              </tr>
-              <tr>
-                <td><strong>Headspace</strong></td>
-                <td>Mindfulness routines</td>
-              </tr>
-              <tr>
-                <td><strong>Finch</strong></td>
-                <td>Gamified self-care</td>
-              </tr>
-              <tr>
-                <td><strong>Daylio</strong></td>
-                <td>Mood tracking</td>
-              </tr>
-              <tr>
-                <td><strong>How We Feel</strong></td>
-                <td>Emotional awareness</td>
-              </tr>
-            </tbody>
-          </table>
-          
-          <p style="font-style: italic; color: #10B981; margin-top: 10px; margin-bottom: 20px;">
-            "What I noticed: Most products help you. Very few help the people who genuinely want to support you. That became Hope's opportunity."
-          </p>
+          <h3>6. Mapping the complete waiting experience</h3>
+          <ul class="btq-list">
+            <li><strong>Stage 1, doctor available:</strong> Patient gets a token, sees queue progress and is told when their turn approaches.</li>
+            <li><strong>Stage 2, planned unavailability:</strong> The hospital knows in advance, informs affected patients and offers approved alternatives or rescheduling.</li>
+            <li><strong>Stage 3, unexpected unavailability:</strong> Patients are told the consultation cannot proceed as planned, with clear next steps and access to assistance.</li>
+          </ul>
+          <p>A planned absence can be communicated proactively. An unexpected disruption needs timely updates and an appropriate response.</p>
         </div>
 
         <div class="modal-section">
-          <h4>Visualizing the Screens</h4>
-          <p>Here is how the concepts translate into design screens, celebrating calm visual language and thoughtful support structures:</p>
-          
-          <div class="hope-screens-showcase">
-            
-            <div class="hope-screen-block">
-              <div class="hope-screen-info">
-                <h5>1. Welcome & Companion Screen</h5>
-                <p>Establishing the mood with soft colors, gentle messaging, and selecting a companion to guide the user's emotional garden journey.</p>
-              </div>
-              <div class="hope-screen-images">
-                <div class="hope-screen-img-container">
-                  <img src="./Projects/Hope/Welcome screen.png" alt="Welcome Screen" />
-                </div>
-                <div class="hope-screen-img-container">
-                  <img src="./Projects/Hope/Choose your companion..png" alt="Choose Your Companion Screen" />
-                </div>
-              </div>
-            </div>
+          <h3>7. The proposed solution</h3>
+          <p>Three communication channels: a public waiting display, a patient mobile interface and staff-assisted communication.</p>
 
-            <div class="hope-screen-block">
-              <div class="hope-screen-info">
-                <h5>2. Home Dashboard</h5>
-                <p>The primary interactive interface visualising progress as a living garden instead of numbers or streak labels.</p>
-              </div>
-              <div class="hope-screen-images">
-                <div class="hope-screen-img-container" style="max-width: 320px; margin: 0 auto;">
-                  <img src="./Projects/Hope/HomeScreen.png" alt="Home Dashboard" />
-                </div>
-              </div>
-            </div>
+          <h4 class="btq-subhead">A. Public waiting display</h4>
+          <p>It answers the most immediate question: what’s happening with the queue? Hierarchy: currently serving token, doctor and room, upcoming tokens, queue status or delays, and clear visual and audio turn announcements. No patient names or personal details are shown, and it stays focused on shared information, not an admin dashboard.</p>
+          <figure class="btq-figure">
+            <img src="./Projects/Queue/queue-display.png" alt="Public OPD queue display showing now serving token A-42, the doctor and room, and upcoming tokens" loading="lazy" decoding="async" />
+            <figcaption>Public waiting display concept.</figcaption>
+          </figure>
 
-            <div class="hope-screen-block">
-              <div class="hope-screen-info">
-                <h5>3. My Journey</h5>
-                <p>Reflecting on emotional growth over time with calm indicators and milestone highlights.</p>
-              </div>
-              <div class="hope-screen-images">
-                <div class="hope-screen-img-container" style="max-width: 320px; margin: 0 auto;">
-                  <img src="./Projects/Hope/My journey.png" alt="My Journey Screen" />
-                </div>
-              </div>
-            </div>
+          <h4 class="btq-subhead">B. Patient mobile interface</h4>
+          <p>It carries information that should not be public: the patient’s own token and status, whether their turn is approaching, queue or room updates, directions or assistance, and next steps if the doctor becomes unavailable. It complements the public display and does not replace it.</p>
+          <figure class="btq-figure">
+            <img src="./Projects/Queue/mobile-phone.jpg" alt="A patient in a hospital waiting area viewing an appointment update on a phone" loading="lazy" decoding="async" />
+            <figcaption>Concept visualisation</figcaption>
+          </figure>
 
-            <div class="hope-screen-block">
-              <div class="hope-screen-info">
-                <h5>4. Support Circle</h5>
-                <p>Allowing verified supporters to see garden health and extend digital care shortcuts without reading private journal entries.</p>
-              </div>
-              <div class="hope-screen-images">
-                <div class="hope-screen-img-container">
-                  <img src="./Projects/Hope/Support circle.png" alt="Support Circle Setup" />
-                </div>
-                <div class="hope-screen-img-container">
-                  <img src="./Projects/Hope/SupportViewScreen.png" alt="Support Circle Viewer Screen" />
-                </div>
-              </div>
-            </div>
+          <h4 class="btq-subhead">C. Staff-assisted communication</h4>
+          <p>Digital communication cannot cover every situation. Staff help remains important for patients without smartphones, those who cannot access information independently, and those who need help understanding an unexpected change.</p>
+        </div>
 
+        <div class="modal-section">
+          <h3>8. Handling doctor availability</h3>
+          <p><strong>Doctor available:</strong> the system shows queue progress and turn information. The goal is to reduce uncertainty, not to promise an exact consultation time the data cannot support.</p>
+          <p><strong>Planned unavailability:</strong> affected patients can be informed before or during their visit and offered another eligible doctor (subject to hospital approval), rescheduling, or help desk assistance.</p>
+          <p><strong>Unexpected unavailability:</strong> the system communicates the disruption without implying that a replacement doctor or immediate consultation is guaranteed. Any transfer must be approved by the hospital and be clinically appropriate.</p>
+          <figure class="btq-figure">
+            <img src="./Projects/Queue/doctor-unavailable.png" alt="Doctor temporarily unavailable screen with three options: consult another doctor, reschedule, or get assistance" loading="lazy" decoding="async" />
+            <figcaption>Doctor-unavailable screen with three clear next steps.</figcaption>
+          </figure>
+        </div>
+
+        <div class="modal-section">
+          <h3>9. Accessibility considerations</h3>
+          <p>Accessibility shaped how information is communicated across the experience. Statuses should use text and recognisable cues, not colour alone.</p>
+          <div class="tw">
+            <table class="btq-table">
+              <thead>
+                <tr><th>Consideration</th><th>Design response</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Low vision</strong></td><td>Large readable text, strong contrast and clear hierarchy</td></tr>
+                <tr><td><strong>Hearing impairment</strong></td><td>Visual turn notifications and status changes</td></tr>
+                <tr><td><strong>Language differences</strong></td><td>Multilingual information and simple wording</td></tr>
+                <tr><td><strong>Low digital literacy</strong></td><td>Familiar patterns, clear labels and minimal steps</td></tr>
+                <tr><td><strong>Limited mobility</strong></td><td>Fewer unnecessary trips to the reception desk</td></tr>
+                <tr><td><strong>No smartphone</strong></td><td>Public display and staff-assisted alternatives</td></tr>
+              </tbody>
+            </table>
           </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>10. What does this actually solve?</h3>
+          <p>It does not solve doctor shortages, consultation delays, emergency prioritisation or inefficient scheduling. It addresses the patient-facing information gap.</p>
+          <div class="tw">
+            <table class="btq-table">
+              <thead>
+                <tr><th>Before</th><th>Proposed experience</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Dependence on verbal announcements</td><td>Multiple communication channels</td></tr>
+                <tr><td>Limited queue visibility</td><td>Shared queue progress information</td></tr>
+                <tr><td>Repeated enquiries for updates</td><td>More accessible status information</td></tr>
+                <tr><td>Confusion when plans change</td><td>Clearer next steps</td></tr>
+                <tr><td>Smartphone-dependent communication</td><td>Display and staff-assisted alternatives</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="modal-metric-box">
+            <h5>Intended Outcomes</h5>
+            <p>Better awareness of queue progress, fewer avoidable enquiries, clearer communication during disruptions, more accessible waiting information and better-informed decisions. <strong>These are intended outcomes, not measured results.</strong> They would need validation through usability testing and real OPD workflow evaluation.</p>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>11. What would need to be validated?</h3>
+          <ol class="btq-list">
+            <li>How appointments and walk-in tokens are currently managed.</li>
+            <li>Whether reliable queue-position and waiting-time data is available.</li>
+            <li>Who can authorise a patient transfer to another doctor.</li>
+            <li>How urgent cases affect the queue.</li>
+            <li>How missed turns and re-entry into the queue are handled.</li>
+            <li>How staff update patients when a doctor becomes unavailable.</li>
+            <li>Whether the information is understandable across patient groups.</li>
+          </ol>
+          <p>A communication interface is only as reliable as the operational information behind it.</p>
+        </div>
+
+        <div class="modal-section">
+          <h3>12. Reflection</h3>
+          <p>A queue display might seem like a screen showing token numbers. In a hospital, the information behind those numbers, how it changes and how patients respond can make a significant difference. I approached this as a system-level problem with a deliberately limited design intervention: improving communication and decision-making during OPD waiting. The goal wasn’t to make patients wait less through a screen. It was to make sure they aren’t left wondering what is happening while they wait.</p>
         </div>
       `;
     } else if (projectId === 'legal-saas') {

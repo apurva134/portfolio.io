@@ -1232,6 +1232,108 @@ footer .copyright {
   font-size: 0.92rem;
 }
 
+/* Beyond the Queue Modal Elements */
+.btq-figure {
+  margin: 1rem 0 1.5rem;
+}
+
+.btq-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.btq-figure figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.45rem;
+}
+
+.tw {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.btq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  min-width: 500px;
+}
+
+.btq-table th,
+.btq-table td {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.btq-table tr:last-child td {
+  border-bottom: none;
+}
+
+.btq-table th {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  background: var(--bg);
+}
+
+.btq-table td {
+  color: var(--muted);
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.flow span {
+  padding: 0.4rem 0.85rem;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.flow .on {
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  border-color: var(--c);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.btq-list {
+  padding-left: 1.35rem;
+  margin: 0.6rem 0 1rem;
+  color: var(--muted);
+}
+
+.btq-list li {
+  margin-bottom: 0.45rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.btq-subhead {
+  font-family: var(--display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1.25rem 0 0.45rem;
+}
+
 /* ==========================================
    RESPONSIVE & ACCESSIBILITY
    ========================================== */
